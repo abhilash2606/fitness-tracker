@@ -3,7 +3,27 @@ const { Cardio, User } = require("../models");
 module.exports = {
   // create cardio
   createCardio({ body }, res) {
-    Cardio.create(body)
+    // Validate required fields
+    if (!body.name || !body.distance || !body.duration || !body.date) {
+      return res.status(400).json({ message: "Missing required fields" });
+    }
+
+    // Set default values for optional fields
+    const cardioData = {
+      name: body.name,
+      category: body.category || 'steady_state',
+      distance: parseFloat(body.distance),
+      duration: parseInt(body.duration),
+      intensity: body.intensity ? parseInt(body.intensity) : 5,
+      caloriesBurned: body.caloriesBurned ? parseFloat(body.caloriesBurned) : null,
+      avgHeartRate: body.avgHeartRate ? parseInt(body.avgHeartRate) : null,
+      elevationGain: body.elevationGain ? parseFloat(body.elevationGain) : 0,
+      notes: body.notes || '',
+      date: body.date,
+      userId: body.userId
+    };
+
+    Cardio.create(cardioData)
       .then((dbCardioData) => {
         return User.findOneAndUpdate(
           { _id: body.userId },
@@ -15,9 +35,18 @@ module.exports = {
         if (!dbUserData) {
           return res.status(404).json({ message: "Cardio created but no user with this id!" });
         }
-        res.json({ message: "Cardio successfully created!" });
+        res.json({ 
+          message: "Cardio successfully created!",
+          cardio: dbCardioData
+        });
       })
-      .catch((err) => res.status(500).json(err));
+      .catch((err) => {
+        console.error('Error creating cardio:', err);
+        res.status(500).json({ 
+          message: "Error creating cardio",
+          error: err.message 
+        });
+      });
   },
 
   // get one Cardio by id

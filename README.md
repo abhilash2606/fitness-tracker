@@ -1,88 +1,72 @@
-# FitTrack
-A MERN-stack fitness tracker app.
+# 🏋️‍♂️ Fitness Tracker
 
-## Table of Contents
+A full-stack MERN (MongoDB, Express, React, Node.js) application to help users track workouts, monitor progress, log nutrition, and stay consistent on their fitness journey.
 
-- [Description](#description)
-- [Technology](#Technology)
-- [Installation](#installation)
-- [Usage](#usage)
-- [License](#license)
-- [Contribution](#contribution)
-- [Questions](#questions)
+---
 
-## Description:
+## 🚀 Features
 
-A user-friendly MERN-stack application that enables individuals to easily track and manage their daily fitness routines. Features include logging and tracking of both cardio and resistance exercises, viewing of workout history, and ability to delete exercises.
+- 🏃‍♀️ **Workout Logging**: Track cardio and resistance training exercises.
+- 📈 **Progress Dashboard**: Visualize workouts and performance trends.
+- 🍎 **Nutrition Tracking**: Log food intake and calories.
+- 👤 **User Authentication**: JWT-based secure login/signup system.
+- 📅 **Calendar View**: View exercises by date.
+- 🧠 **Profile Management**: View and update personal fitness profile.
+- 📜 **History Page**: View all logged workout sessions.
 
-## Technology:
+---
 
-Project is created with:
+## 🛠 Tech Stack
 
-- Mongoose
-- Express.js
+**Frontend:**
 - React.js
+- CSS Modules / Custom Styles
+- React Router
+
+**Backend:**
 - Node.js
-- JWT Authentication
+- Express.js
+- MongoDB & Mongoose
+- JWT for Auth
+- Bcrypt for Password Hashing
 
-## Installation
+---
 
-To run this project, install it locally using npm:
+## 📁 Project Structure
 
-```
+fitness-tracker/
+├── client/ # React frontend
+│ ├── src/
+│ │ ├── pages/ # Login, Signup, Home, Profile, History
+│ │ ├── components/ # Header, Calendar, Navigation, etc.
+│ │ ├── styles/ # Component-wise CSS files
+│ │ └── utils/ # API helper, auth utils, date formatting
+│ └── public/ # Static assets
+├── server/ # Node.js + Express backend
+│ ├── controllers/ # Business logic for workouts, nutrition, users
+│ ├── models/ # Mongoose models: User, Cardio, Resistance, Nutrition
+│ ├── routes/ # API routes
+│ └── utils/ # JWT auth middleware
+├── .gitignore
+├── README.md
+└── package.json
+
+# Install Dependencies
+
+# Backend
+cd server
 npm install
-```
 
-## Usage
+# Frontend
+cd ../client
+npm install
 
-After installing npm packages, the application will be invoked by using the following command:
+# Start the Development Server
 
-```
-npm run develop
-```
+# Backend (in one terminal)
+cd server
+npm run dev
 
-[Click me to see the app!](https://fittrack-mlvj.onrender.com)
-
-#### Example Screenshot
-
-- Home Page <br>
-  ![Screenshot](./client/src/assets/screenshots/1.png)
-
-- Login Page <br>
-  ![Screenshot](./client/src/assets/screenshots/2.png)
-
-- Exercise Page <br>
-  ![Screenshot](./client/src/assets/screenshots/3.png)
-
-- Add Cardio <br>
-  ![Screenshot](./client/src/assets/screenshots/4.png)
-
-- Add Resistance <br>
-  ![Screenshot](./client/src/assets/screenshots/5.png)
-
-- History Page <br>
-  ![Screenshot](./client/src/assets/screenshots/6.png)
-
-- Single Cardio History <br>
-  ![Screenshot](./client/src/assets/screenshots/7.png)
-
-- Single Resistance History <br>
-  ![Screenshot](./client/src/assets/screenshots/8.png)
-
-## License
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) <br>
-This project is licensed under MIT, for more information please visit [this website](https://opensource.org/licenses/MIT)
-
-## Contribution
-
-- Icons are from www.flaticon.com
-- Backgroun photos are from www.pexels.com
-- Made with ❤️ by Wenwen Tian
-
-## Questions?
-
-Please feel free to contact me if you need any further information:
-
-- [Email](wwtian9@gmail.com)
-- [Github Profile](https://github.com/joce1ynn)
+# Frontend (in another terminal)
+cd client
+npm start

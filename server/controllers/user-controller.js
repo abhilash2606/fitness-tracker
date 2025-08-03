@@ -9,7 +9,15 @@ module.exports = {
     })
       .select("-__v")
       .populate("cardio")
-      .populate("resistance")
+      .populate({
+        path: 'resistance',
+        select: '-__v',
+        // Explicitly include all fields to ensure completed is included
+        options: { 
+          lean: true,
+          strict: false
+        }
+      })
 
     if (!foundUser) {
       return res.status(400).json({ message: 'Cannot find a user with this id!' });

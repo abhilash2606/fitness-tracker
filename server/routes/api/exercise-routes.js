@@ -2,6 +2,7 @@ const router = require("express").Router();
 const {
   createResistance,
   getResistanceById,
+  updateResistance,
   deleteResistance,
 } = require("../../controllers/resistance-controller");
 
@@ -30,6 +31,9 @@ router.route("/cardio/:id").get(getCardioById).delete(deleteCardio);
 router.route("/resistance").post(createResistance);
 
 // /api/exercise/resistance/:id
-router.route("/resistance/:id").get(getResistanceById).delete(deleteResistance);
+router.route("/resistance/:id")
+  .get(getResistanceById)
+  .put(updateResistance)
+  .delete(deleteResistance);
 
 module.exports = router;

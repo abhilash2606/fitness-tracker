@@ -7,10 +7,27 @@ const ResistanceSchema = new Schema(
       default: "resistance",
       required: true
     },
+    completed: {
+      type: Boolean,
+      default: false,
+      required: true
+    },
     name: {
       type: String,
       required: true,
       maxlength: 30
+    },
+    category: {
+      type: String,
+      required: true,
+      enum: ['strength', 'hypertrophy', 'power', 'endurance', 'warmup'],
+      default: 'strength'
+    },
+    muscleGroup: {
+      type: String,
+      required: true,
+      enum: ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'legs', 'core', 'full body', 'other'],
+      default: 'other'
     },
     weight: {
       type: Number,
@@ -19,10 +36,24 @@ const ResistanceSchema = new Schema(
     sets: {
       type: Number,
       required: true,
+      min: 1,
+      max: 20
     },
     reps: {
       type: Number,
       required: true,
+      min: 1,
+      max: 100
+    },
+    restPeriod: {
+      type: Number,
+      default: 60, // in seconds
+      min: 0,
+      max: 600
+    },
+    notes: {
+      type: String,
+      maxlength: 500
     },
     date: {
       type: Date,
