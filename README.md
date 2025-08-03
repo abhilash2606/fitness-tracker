@@ -35,21 +35,21 @@ A full-stack MERN (MongoDB, Express, React, Node.js) application to help users t
 ## 📁 Project Structure
 
 fitness-tracker/
-├── client/ # React frontend
-│ ├── src/
-│ │ ├── pages/ # Login, Signup, Home, Profile, History
-│ │ ├── components/ # Header, Calendar, Navigation, etc.
-│ │ ├── styles/ # Component-wise CSS files
-│ │ └── utils/ # API helper, auth utils, date formatting
-│ └── public/ # Static assets
-├── server/ # Node.js + Express backend
-│ ├── controllers/ # Business logic for workouts, nutrition, users
-│ ├── models/ # Mongoose models: User, Cardio, Resistance, Nutrition
-│ ├── routes/ # API routes
-│ └── utils/ # JWT auth middleware
-├── .gitignore
-├── README.md
-└── package.json
+- ├── client/ # React frontend
+- │ ├── src/
+- │ │ ├── pages/ # Login, Signup, Home, Profile, History
+- │ │ ├── components/ # Header, Calendar, Navigation, etc.
+- │ │ ├── styles/ # Component-wise CSS files
+- │ │ └── utils/ # API helper, auth utils, date formatting
+- │ └── public/ # Static assets
+- ├── server/ # Node.js + Express backend
+- │ ├── controllers/ # Business logic for workouts, nutrition, users
+- │ ├── models/ # Mongoose models: User, Cardio, Resistance, Nutrition
+- │ ├── routes/ # API routes
+- │ └── utils/ # JWT auth middleware
+- ├── .gitignore
+- ├── README.md
+- └── package.json
 
 # Install Dependencies
 
